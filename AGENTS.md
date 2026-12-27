@@ -20,12 +20,9 @@
      4. **待决问题 (Open Questions)**：需要用户拍板或实机反馈确认的事项。
 
 3. **Git 提交身份规范 (Git Author Identity)**
-   - **严禁修改用户的全局 Git 配置**（用户全局身份为 `Liumengyuan`）。
-   - AI 代理（猫猫 / Gemini）执行 Git 提交时，必须显式使用 `Gemini` 作为作者署名：
-     ```powershell
-     git commit --author="Gemini <gemini@local>" -m "简体中文提交说明"
-     ```
-   - 仓库本地代理端口已通过 `git config --local` 配置为 `http://127.0.0.1:7890`（仅对本仓库生效，不影响其他仓库）。
+   - **严禁修改用户的全局 Git 配置**。
+   - AI 代理执行 Git 提交时，必须显式使用 AI名称 作为作者署名：
+
 
 ---
 
