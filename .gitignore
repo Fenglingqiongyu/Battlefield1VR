@@ -1,0 +1,73 @@
+# === Build outputs & CMake artifacts ===
+build/
+out/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.sln
+*.dir/
+
+# === Compiled binaries & debug symbols ===
+*.dll
+*.exe
+*.lib
+*.exp
+*.pdb
+*.obj
+*.o
+*.ilk
+*.idb
+*.ipdb
+*.iobj
+*.tlog
+*.lastbuildstate
+
+# === IDE, editor & OS caches ===
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.opensdf
+*.sdf
+*.VC.db
+*.sqlite
+*.sqlite-journal
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# === Python caches ===
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# === Logs, temporary files & dumps ===
+*.log
+*.tmp
+*.bak
+*.swp
+*.dmp
+bf1_mem.exe
+
+# === Agent runtime caches/logs (keep .agent/rules/ and .agent/skills/ tracked!) ===
+.agent/cache/
+.agent/logs/
+.agent/tmp/
+
+# === Deprecated local archive ===
+OLD/
+
+# === Local secrets, credentials & keys ===
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+secrets.*
+credentials.*
