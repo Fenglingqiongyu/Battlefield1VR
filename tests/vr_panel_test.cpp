@@ -2,12 +2,27 @@
 #include "ui/theater_overlay.h"
 
 #include <cstdio>
+#include <cstring>
+#include <string>
 #include <utility>
 #include <vector>
 
 using namespace bf1vr;
 
-int main() {
+static void DumpBgraFile(const std::string& path, const uint32_t* px, int w, int h) {
+    FILE* f = nullptr;
+    if (fopen_s(&f, path.c_str(), "wb") != 0 || !f) return;
+    std::fwrite(px, 4, static_cast<size_t>(w) * static_cast<size_t>(h), f);
+    std::fclose(f);
+}
+
+int main(int argc, char** argv) {
+    std::string dumpDir;
+    for (int i = 1; i + 1 < argc; ++i) {
+        if (std::strcmp(argv[i], "--dump-dir") == 0) {
+            dumpDir = argv[i + 1];
+        }
+    }
     VrSettingsPanel panel;
     if (!panel.Init()) {
         std::printf("FAIL: VrSettingsPanel::Init failed\n");
@@ -27,6 +42,25 @@ int main() {
     if (!panel.RenderIfDirty()) {
         std::printf("FAIL: RenderIfDirty returned false on initial dirty state\n");
         return 2;
+    }
+
+    if (!dumpDir.empty()) {
+        // 渲染一张处于 6DoF 自由控枪 + 3D 立体状态的真实设置面板截图供 README 展示
+        PanelViewState demoSt = st;
+        demoSt.enableHeadAim = false;
+        demoSt.enable6DoF = true;
+        demoSt.afrStereo = true;
+        demoSt.disableTaa = true;
+        demoSt.stereoFovDeg = 110.8f;
+        demoSt.projectionFovScale = 0.91f;
+        demoSt.ipdMeters = 0.069f;
+        demoSt.hudSafeArea = 0.55f;
+        panel.SetState(demoSt);
+        panel.RenderIfDirty();
+        DumpBgraFile(dumpDir + "\\vr_panel_640x480.bgra",
+                     panel.GetPixelsBGRA(), VrSettingsPanel::kWidth, VrSettingsPanel::kHeight);
+        panel.SetState(st);
+        panel.RenderIfDirty();
     }
 
     const uint32_t* px = panel.GetPixelsBGRA();
@@ -191,6 +225,16 @@ int main() {
         if (!ui.RenderKeyboardIfDirty() || !ui.GetKeyboardPixelsBGRA()) {
             std::printf("FAIL: RenderKeyboardIfDirty failed\n");
             return 29;
+        }
+        if (!dumpDir.empty()) {
+            ui.SetDockHoverUV(true, 0.5f, 0.25f);
+            ui.RenderDockIfDirty();
+            ui.SetKeyboardHoverUV(true, 0.45f, 0.52f);
+            ui.RenderKeyboardIfDirty();
+            DumpBgraFile(dumpDir + "\\vr_dock_128x640.bgra",
+                         ui.GetDockPixelsBGRA(), TheaterOverlayUI::kDockWidth, TheaterOverlayUI::kDockHeight);
+            DumpBgraFile(dumpDir + "\\vr_kbd_512x208.bgra",
+                         ui.GetKeyboardPixelsBGRA(), TheaterOverlayUI::kKbdWidth, TheaterOverlayUI::kKbdHeight);
         }
         int hitIdx = -1;
         if (ui.HitTestKeyboardUV(0.35f, 16.0f / static_cast<float>(TheaterOverlayUI::kKbdHeight), hitIdx) !=

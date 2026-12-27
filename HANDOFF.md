@@ -1,7 +1,7 @@
 # Battlefield 1 VR Mod — 协作交接文档 (HANDOFF)
 
 ## 1. 当前状态 (Current Status)
-- **当前阶段**：**Stage B v3.3** 已完成实现、Release x64 编译自检与全部单元测试，已完成 Git 仓库初始化与首次推送至 `origin/main`。
+- **当前阶段**：**Stage B v3.3** 已完成实现、Release x64 编译自检与全部单元测试，已完成 `origin/main` 推送、补充 `README.md`（含虚拟 VR 真实渲染 UI 预览图）与 `v0.1.0-alpha` GitHub Release 发布。
 - **已验证并签收的核心能力**：
   - **Stage A（已实机签收）**：DXGI 20 导出静态 `/MT` 代理、OpenXR 渲染线程提交、无边框窗口与 72 FPS 流畅渲染、基于 `ClientPlayer` 真实状态指针的巨幕/3D 第一人称自动切换（全地图与载具稳定）、巨幕交互 UI（左侧悬浮圆形快捷键列、3D 可拖拽英文虚拟键盘、右摇杆滚轮、扳机拖拽）、中文编译指南 `BUILD_GUIDE_CN.md`。
   - **Stage B v1–v3.3（已实现并编译通过，v3.3 待实机复测）**：
